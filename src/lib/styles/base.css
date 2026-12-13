@@ -1,0 +1,149 @@
+/* Inter: the closest free match to Apple's SF Pro, bundled so it works offline.
+   Only the Latin subsets ship (French and English); other scripts fall back to the system font. */
+@import './inter.css';
+@import './tokens.css';
+
+/* Registered so the widget background can fade between rest and hover. */
+@property --widget-fill {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+/* Widget windows are transparent: the widget draws its own rounded surface. */
+html.widget-window,
+html.widget-window body {
+  background: transparent;
+  overflow: hidden;
+}
+
+/* No scrollbars inside a widget: it still scrolls with the wheel, and a fade shows what
+   lies below. */
+html.widget-window *,
+html.widget-window body {
+  scrollbar-width: none;
+}
+
+html.widget-window ::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-width);
+}
+
+/* Checkboxes drawn by the app, not by Windows: a rounded square that fills with the
+   accent colour and shows a white tick. `:where` keeps them easy to override. */
+:where(input[type='checkbox']) {
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  background: var(--color-surface-raised);
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+:where(input[type='checkbox'])::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  background: white;
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 72%);
+  transform: scale(0);
+  transition: transform var(--duration-fast) ease-out;
+}
+
+:where(input[type='checkbox']):hover {
+  border-color: var(--color-text);
+}
+
+:where(input[type='checkbox']):checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+:where(input[type='checkbox']):checked::before {
+  transform: scale(1);
+}
+
+:where(input[type='checkbox']):disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Sliders drawn by the app: a thin rounded track filled with the accent up to the
+   thumb (`--fill`, set by the page), and a round white thumb. */
+:where(input[type='range']) {
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+:where(input[type='range'])::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill, 0%),
+    var(--color-border) var(--fill, 0%)
+  );
+  border-radius: 2px;
+}
+
+:where(input[type='range'])::-webkit-slider-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: calc((4px - 0.875rem) / 2);
+  appearance: none;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 40%),
+    0 0 0 0.5px rgb(0 0 0 / 20%);
+}

@@ -1,0 +1,66 @@
+[package]
+name = "deskboard"
+version = "1.5.1"
+description = "Configurable Windows desktop widgets to track project progress"
+authors = ["Hina"]
+edition = "2024"
+publish = false
+
+[lib]
+# The `_lib` suffix avoids a name clash between the lib and the bin on Windows
+# (https://github.com/rust-lang/cargo/issues/8519).
+name = "deskboard_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sys-locale = "0.3.2"
+thiserror = "2"
+ts-rs = "12"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "gif", "webp"] }
+tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["macros", "rt", "time", "net", "io-util"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+keyring = { version = "3", features = ["windows-native"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+window-vibrancy = "0.8.1"
+
+[target.'cfg(windows)'.dependencies]
+# Same versions as Tauri's own (no extra build): WebView2 memory target of widgets.
+webview2-com = "0.39"
+windows = "0.62"
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Registry",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_Media",
+  "Win32_Graphics_Gdi",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_Memory",
+  "Win32_System_Threading",
+] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tempfile = "3"
+wiremock = "0.6"

@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install front dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Lint (eslint)
+        run: npm run lint
+
+      - name: Format check (prettier)
+        run: npm run format:check
+
+      - name: Check translations
+        run: npm run i18n:check
+
+      - name: Front tests (vitest)
+        run: npm test
+
+      - name: Rust format check
+        run: npm run rust:format:check
+
+      # tauri::generate_context! reads frontendDist, so the front must be built first.
+      - name: Build front
+        run: npm run build
+
+      - name: Rust lint (clippy)
+        run: npm run rust:lint
+
+      - name: Rust tests
+        run: npm run rust:test
+
+      # cargo test regenerates src/lib/bindings (ts-rs); they must be committed up to date.
+      - name: Check TypeScript bindings are up to date
+        shell: bash
+        run: |
+          git add --intent-to-add src/lib/bindings
+          git diff --exit-code -- src/lib/bindings || { echo "::error::Run npm run rust:test and commit src/lib/bindings"; exit 1; }

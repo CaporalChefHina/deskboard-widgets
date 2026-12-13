@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "config-windows",
+  "description": "Configuration windows may open the folder picker",
+  "windows": ["config-*"],
+  "permissions": ["dialog:allow-open"]
+}

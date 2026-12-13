@@ -1,0 +1,4 @@
+[env]
+# ts-rs writes the TypeScript bindings here when `cargo test` runs.
+# Cargo looks for this file from the current directory upwards, so it lives at the repo root.
+TS_RS_EXPORT_DIR = { value = "src/lib/bindings", relative = true }

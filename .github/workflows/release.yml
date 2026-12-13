@@ -1,0 +1,50 @@
+name: Release
+
+# Builds the Windows installer. Not run on pull requests (Windows minutes count double
+# on a private repository): on a version tag, or by hand from the Actions tab.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - run: npm ci
+
+      - name: Build the NSIS installer
+        run: npm run tauri build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deskboard-installer
+          path: src-tauri/target/release/bundle/nsis/*.exe
+
+      - name: Attach the installer to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME" src-tauri/target/release/bundle/nsis/*.exe
+          --title "Deskboard $GITHUB_REF_NAME"
+          --notes "Installateur Windows (installation pour l’utilisateur courant)."

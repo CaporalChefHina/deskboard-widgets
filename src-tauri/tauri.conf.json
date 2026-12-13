@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Deskboard",
+  "version": "1.5.1",
+  "identifier": "com.caporalchefhina.deskboard",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https: http://dbimg.localhost dbimg: http://dbwall.localhost dbwall:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "Hina",
+    "shortDescription": "Widgets de bureau pour suivre ses projets",
+    "longDescription": "Deskboard affiche sur le bureau Windows des widgets de projet à la manière des widgets iOS et macOS : progression liée à Linear, todo lists en markdown, liens et boutons d’action.",
+    "copyright": "© 2026 Hina",
+    "category": "Productivity",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["French", "English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
