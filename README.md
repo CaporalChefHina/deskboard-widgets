@@ -4,6 +4,8 @@ Desktop widgets for Windows to keep an eye on your projects, in the spirit of iO
 
 [Version française](README.fr.md)
 
+![Six Deskboard widgets on the right of a Windows desktop, over a cloudy wallpaper](docs/images/screenshot.jpg)
+
 ## Features
 
 - **One widget per project**, sized in desktop icon cells (from 2×2 to 16×12) and snapped to the icon grid. Desktop icons move out of the way of a widget. Widgets stay on the desktop after Win+D.

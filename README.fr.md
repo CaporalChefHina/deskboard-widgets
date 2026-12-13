@@ -4,6 +4,8 @@ Des widgets de bureau Windows pour suivre ses projets, à la manière des widget
 
 [English version](README.md)
 
+![Six widgets Deskboard à droite d’un bureau Windows, sur un fond d’écran nuageux](docs/images/screenshot.jpg)
+
 ## Fonctionnalités
 
 - **Un widget par projet**, dimensionné en cases d’icônes du bureau (de 2×2 à 16×12) et aimanté à leur grille. Les icônes du bureau s’écartent du widget. Les widgets restent sur le bureau après Win+D.
